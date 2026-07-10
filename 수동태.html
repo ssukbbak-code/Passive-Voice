@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handsome Mr. Park의 5분 완성 영어 수동태 카드뉴스</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #0f172a;
+        }
+        /* 3D 카드 뒤집기 효과 */
+        .perspective {
+            perspective: 1000px;
+        }
+        .preserve-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease-in-out;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-slate-100 selection:bg-indigo-500 selection:text-white">
+
+    <!-- 상단 헤더 -->
+    <header class="py-4 px-6 border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">👨‍🏫</span>
+                <span class="font-bold tracking-tight text-indigo-400">Handsome Mr. Park's Class</span>
+            </div>
+            <div class="bg-indigo-950 text-indigo-300 text-xs px-3 py-1 rounded-full font-medium border border-indigo-800/50">
+                수동태 마스터하기 ⚡
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 레이아웃 -->
+    <main class="flex-grow flex flex-col items-center justify-center p-4 md:p-8 max-w-4xl mx-auto w-full">
+        
+        <!-- 카드뉴스 컨테이너 (인스타그램 최적화 비율 4:5 느낌 탑재) -->
+        <div class="w-full max-w-md bg-slate-800 rounded-3xl shadow-2xl border border-slate-700 overflow-hidden flex flex-col h-[520px] md:h-[560px]">
+            
+            <!-- 상단 진행 바 -->
+            <div class="w-full bg-slate-700 h-2 flex">
+                <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-pink-500 h-full transition-all duration-300" style="width: 16.66%;"></div>
+            </div>
+
+            <!-- 슬라이드 내용 영역 -->
+            <div class="flex-grow p-6 md:p-8 flex flex-col justify-between relative" id="slides-container">
+                
+                <!-- 슬라이드 1 (표지) -->
+                <div class="slide flex flex-col justify-between h-full py-4" data-index="1">
+                    <div class="text-center space-y-2">
+                        <span class="text-indigo-400 font-bold text-sm tracking-widest uppercase">Handsome Mr. Park's English Lounge</span>
+                        <h1 class="text-2xl md:text-3xl font-black leading-tight bg-gradient-to-r from-indigo-400 via-pink-400 to-yellow-300 bg-clip-text text-transparent">
+                            주인공이 바뀌었다?!<br>수동태(Passive Voice)<br>5분 만에 정복하기
+                        </h1>
+                    </div>
+                    <div class="flex justify-center my-6">
+                        <div class="relative">
+                            <span class="text-8xl animate-bounce duration-1000">🍕</span>
+                            <span class="text-4xl absolute -top-2 -right-2">🛸</span>
+                        </div>
+                    </div>
+                    <div class="text-center bg-slate-900/50 p-3 rounded-2xl border border-slate-700/50">
+                        <p class="text-sm text-slate-300">
+                            "외계인이 피자를 먹었다!"<br>피자의 입장에서 말하면 어떻게 될까요?
+                        </p>
+                        <p class="text-xs text-indigo-300 mt-2 font-semibold">옆으로 넘겨서 알아보기 ▶</p>
+                    </div>
+                </div>
+
+                <!-- 슬라이드 2 (능동태 vs 수동태) -->
+                <div class="slide hidden flex flex-col justify-between h-full py-4" data-index="2">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="bg-indigo-900 text-indigo-300 text-xs px-2 py-1 rounded">개념 원리</span>
+                            <h2 class="text-xl font-bold">주인공의 시점이 다를 뿐!</h2>
+                        </div>
+                        <p class="text-sm text-slate-400 mb-4">행동을 직접 <b>하는 것</b>과 <b>당하는 것</b>의 차이예요.</p>
+                    </div>
+
+                    <!-- 대조 레이아웃 -->
+                    <div class="space-y-3 my-2">
+                        <!-- 능동태 -->
+                        <div class="bg-slate-900/60 p-3 rounded-2xl border border-indigo-950">
+                            <span class="text-xs font-bold text-indigo-400 uppercase">능동태 (Active)</span>
+                            <p class="text-sm mt-1">🐱 The cat scratched the sofa.</p>
+                            <p class="text-xs text-slate-400">고양이가 소파를 할퀴었다. (행위자 고양이 중심)</p>
+                        </div>
+                        <div class="flex justify-center my-1">
+                            <span class="text-indigo-400 font-bold text-lg">⬇ (수동태 변신)</span>
+                        </div>
+                        <!-- 수동태 -->
+                        <div class="bg-indigo-950/40 p-3 rounded-2xl border border-indigo-500/30">
+                            <span class="text-xs font-bold text-pink-400 uppercase">수동태 (Passive)</span>
+                            <p class="text-sm mt-1 text-pink-100">🛋️ The sofa <span class="text-pink-400 font-semibold">was scratched</span> by the cat.</p>
+                            <p class="text-xs text-slate-400">소파가 고양이에 의해 할퀴어졌다. (대상 소파 중심)</p>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-center text-slate-400">행동을 당하는 <span class="text-pink-300 font-bold">대상(목적어)</span>을 주인공으로 세우고 싶을 때 써요!</p>
+                </div>
+
+                <!-- 슬라이드 3 (수동태 기본 공식) -->
+                <div class="slide hidden flex flex-col justify-between h-full py-4" data-index="3">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="bg-indigo-900 text-indigo-300 text-xs px-2 py-1 rounded">핵심 공식</span>
+                            <h2 class="text-xl font-bold">수동태의 마법 공식 🪄</h2>
+                        </div>
+                        <p class="text-sm text-slate-400">모든 수동태는 이 한 줄의 공식으로 시작해요.</p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-indigo-900 to-purple-900 p-6 rounded-2xl border border-indigo-500/50 text-center my-4">
+                        <div class="text-2xl font-black text-yellow-300 tracking-wider">
+                            Be + P.P. (과거분사)
+                        </div>
+                        <div class="text-xs text-indigo-200 mt-2">
+                            (+ by 행위자)
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 text-xs text-slate-300">
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-700">
+                            <span class="font-bold text-indigo-300 block mb-1">1. Be동사의 임무 💂‍♂️</span>
+                            주어와 시제에 맞게 옷을 바꿔 입어요! (am, is, are, was, were)
+                        </div>
+                        <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-700">
+                            <span class="font-bold text-pink-300 block mb-1">2. P.P.(과거분사) 🧬</span>
+                            동사의 3단 변화 중 가장 마지막 단계! (e.g., eat - ate - <span class="text-yellow-300 underline font-semibold">eaten</span>)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 슬라이드 4 (시제에 따른 변화) -->
+                <div class="slide hidden flex flex-col justify-between h-full py-4" data-index="4">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-3">
+                            <span class="bg-indigo-900 text-indigo-300 text-xs px-2 py-1 rounded">시제 응용</span>
+                            <h2 class="text-xl font-bold">시간 여행하는 수동태</h2>
+                        </div>
+                        <p class="text-sm text-slate-400">be동사만 쏙 바꾸면 시간 표현도 끝!</p>
+                    </div>
+
+                    <!-- 시제 표 -->
+                    <div class="space-y-2 my-2 text-xs">
+                        <div class="flex items-center justify-between p-2 bg-slate-900/80 rounded-lg border-l-4 border-emerald-500">
+                            <span class="font-bold text-emerald-400 w-16">현재 수동</span>
+                            <span class="flex-grow text-slate-300">is / are written</span>
+                            <span class="text-slate-500 text-[10px]">(쓰인다)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-slate-900/80 rounded-lg border-l-4 border-amber-500">
+                            <span class="font-bold text-amber-400 w-16">과거 수동</span>
+                            <span class="flex-grow text-slate-300">was / were written</span>
+                            <span class="text-slate-500 text-[10px]">(쓰였다)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-slate-900/80 rounded-lg border-l-4 border-indigo-500">
+                            <span class="font-bold text-indigo-400 w-16">미래 수동</span>
+                            <span class="flex-grow text-slate-300">will be written</span>
+                            <span class="text-slate-500 text-[10px]">(쓰일 것이다)</span>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-slate-900/80 rounded-lg border-l-4 border-pink-500">
+                            <span class="font-bold text-pink-400 w-16">진행 수동</span>
+                            <span class="flex-grow text-slate-300">is being written</span>
+                            <span class="text-slate-500 text-[10px]">(쓰이는 중이다)</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-950/50 p-2.5 rounded-xl border border-indigo-900 text-center">
+                        <p class="text-xs text-indigo-300 font-semibold">🚨 진행형 수동태 공식: "be being P.P." 기억해두기!</p>
+                    </div>
+                </div>
+
+                <!-- 슬라이드 5 (인터랙티브 예문 카드 - Flip) -->
+                <div class="slide hidden flex flex-col justify-between h-full py-4" data-index="5">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-2">
+                            <span class="bg-indigo-900 text-indigo-300 text-xs px-2 py-1 rounded">연습 해보기</span>
+                            <h2 class="text-xl font-bold">카드를 터치해서 맞춰봐요! 👆</h2>
+                        </div>
+                        <p class="text-xs text-slate-400">카드를 탭하면 올바른 수동태 정답이 공개됩니다.</p>
+                    </div>
+
+                    <!-- Flip Card Container -->
+                    <div class="perspective w-full h-44 my-2 cursor-pointer" id="flip-card-trigger">
+                        <div id="flip-inner" class="preserve-3d w-full h-full relative rounded-2xl bg-slate-900 border-2 border-dashed border-indigo-500 flex items-center justify-center p-4">
+                            
+                            <!-- 카드 앞면 (문제) -->
+                            <div class="backface-hidden absolute inset-0 flex flex-col justify-center items-center p-4 text-center">
+                                <span class="text-2xl mb-2">👾</span>
+                                <h3 class="text-sm font-bold text-slate-200">다음 빈칸에 알맞은 수동태는?</h3>
+                                <p class="text-indigo-300 mt-2 font-mono font-bold text-sm">"The pizza ________ (eat) by an alien."</p>
+                                <span class="text-[10px] text-indigo-400 mt-4 animate-pulse">탭하여 정답 확인하기 🔄</span>
+                            </div>
+
+                            <!-- 카드 뒷면 (정답) -->
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigo-950 rounded-2xl flex flex-col justify-center items-center p-4 text-center">
+                                <span class="text-3xl mb-1">🎉</span>
+                                <h3 class="text-base font-bold text-yellow-300">정답: was eaten (또는 is eaten)</h3>
+                                <p class="text-xs text-slate-300 mt-2">피자는 스스로 먹을 수 없으므로 <br><span class="text-pink-300 font-semibold">Be동사 + eaten</span>으로 표현해야 합니다!</p>
+                                <span class="text-[10px] text-slate-500 mt-3">다시 탭하여 돌아가기 🔄</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="text-center bg-slate-900/50 py-2 rounded-xl border border-slate-800">
+                        <span class="text-[11px] text-slate-400">행동을 하는 주체 앞에 전치사 <span class="text-indigo-300 font-bold">by</span>를 써 주는 것도 잊지 마세요!</span>
+                    </div>
+                </div>
+
+                <!-- 슬라이드 6 (마무리 요약) -->
+                <div class="slide hidden flex flex-col justify-between h-full py-4" data-index="6">
+                    <div class="text-center">
+                        <span class="text-4xl">🎓</span>
+                        <h2 class="text-2xl font-black mt-2 text-indigo-400">수동태 정복 완료!</h2>
+                        <p class="text-sm text-slate-300 mt-2">Handsome Mr. Park 선생님이 요약하는 수동태 핵심!</p>
+                    </div>
+
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-700 space-y-3 text-xs my-3 text-left">
+                        <div class="flex items-start space-x-2">
+                            <span class="text-indigo-400">✔️</span>
+                            <span>행동을 당하는 <b>대상(목적어)이 주인공</b>이 될 때 쓴다.</span>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-indigo-400">✔️</span>
+                            <span>가장 중요한 공식은 단 하나! <b class="text-yellow-300">Be동사 + P.P.</b></span>
+                        </div>
+                        <div class="flex items-start space-x-2">
+                            <span class="text-indigo-400">✔️</span>
+                            <span>행위자는 일반적으로 문장 뒤에 <b class="text-pink-400">by + 행위자</b>로 붙인다.</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button onclick="restartQuiz()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs py-2 px-4 rounded-xl shadow-lg shadow-indigo-500/30 transition-all duration-200">
+                            처음부터 다시 보기 🔄
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 하단 네비게이션 바 -->
+            <div class="bg-slate-900 p-4 border-t border-slate-800 flex justify-between items-center rounded-b-3xl">
+                <button id="prev-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white px-4 py-2 rounded-xl text-xs font-bold transition-all disabled:opacity-30 disabled:pointer-events-none">
+                    ◀ 이전
+                </button>
+                
+                <!-- 슬라이드 번호 -->
+                <span class="text-xs font-semibold text-slate-400" id="slide-number">
+                    1 / 6
+                </span>
+
+                <button id="next-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all">
+                    다음 ▶
+                </button>
+            </div>
+
+        </div>
+
+        <!-- 팁 가이드 -->
+        <p class="text-center text-xs text-slate-500 mt-4 max-w-md">
+            💡 키보드의 <b>왼쪽/오른쪽 방향키</b>를 사용해 카드를 이동할 수 있으며, 모바일에서는 스와이프를 지원합니다!
+        </p>
+
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="py-4 border-t border-slate-800 text-center text-xs text-slate-500 bg-slate-950 mt-auto">
+        <p>© 2026 Handsome Mr. Park's Classroom. All rights reserved.</p>
+    </footer>
+
+    <!-- 자바스크립트 로직 -->
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 6;
+        const progressBar = document.getElementById('progress-bar');
+        const slideNumberElement = document.getElementById('slide-number');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const flipCardTrigger = document.getElementById('flip-card-trigger');
+        const flipInner = document.getElementById('flip-inner');
+
+        // 슬라이드 업데이트 함수
+        function updateSlide() {
+            // 모든 슬라이드 숨기기
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.add('hidden');
+            });
+
+            // 현재 슬라이드 보이기
+            const activeSlide = document.querySelector(`.slide[data-index="${currentSlide}"]`);
+            if (activeSlide) {
+                activeSlide.classList.remove('hidden');
+            }
+
+            // 진행률 바 업데이트
+            const progressPercent = (currentSlide / totalSlides) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // 슬라이드 번호 갱신
+            slideNumberElement.textContent = `${currentSlide} / ${totalSlides}`;
+
+            // 이전 버튼 활성화 여부
+            prevBtn.disabled = currentSlide === 1;
+
+            // 다음 버튼 글자 처리
+            if (currentSlide === totalSlides) {
+                nextBtn.textContent = '완료 🎓';
+                nextBtn.classList.remove('bg-indigo-600', 'hover:bg-indigo-500');
+                nextBtn.classList.add('bg-pink-600', 'hover:bg-pink-500');
+            } else {
+                nextBtn.textContent = '다음 ▶';
+                nextBtn.classList.remove('bg-pink-600', 'hover:bg-pink-500');
+                nextBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-500');
+            }
+
+            // 슬라이드가 바뀔 때 플립 카드는 초기 상태로 원복
+            if (currentSlide !== 5) {
+                flipInner.classList.remove('rotate-y-180');
+            }
+        }
+
+        // 이전/다음 버튼 이벤트
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            } else {
+                alert('🎉 수동태 카드뉴스를 모두 학습했습니다! 멋진 실력으로 수동태 문제를 정복해 보세요!');
+            }
+        });
+
+        // 퀴즈 재시작
+        function restartQuiz() {
+            currentSlide = 1;
+            updateSlide();
+        }
+
+        // 플립 카드 뒤집기 토글
+        flipCardTrigger.addEventListener('click', () => {
+            flipInner.classList.toggle('rotate-y-180');
+        });
+
+        // 키보드 방향키 이동 지원
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            } else if (e.key === 'ArrowRight' && currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        // 모바일 스와이프 기능
+        let touchstartX = 0;
+        let touchendX = 0;
+        const slidesContainer = document.getElementById('slides-container');
+
+        slidesContainer.addEventListener('touchstart', (e) => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, false);
+
+        slidesContainer.addEventListener('touchend', (e) => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, false);
+
+        function handleGesture() {
+            const threshold = 50; // 스와이프 민감도
+            if (touchendX < touchstartX - threshold) {
+                // 왼쪽으로 스와이프 -> 다음 슬라이드
+                if (currentSlide < totalSlides) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            }
+            if (touchendX > touchstartX + threshold) {
+                // 오른쪽으로 스와이프 -> 이전 슬라이드
+                if (currentSlide > 1) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        }
+
+        // 초기 실행
+        updateSlide();
+    </script>
+</body>
+</html>
